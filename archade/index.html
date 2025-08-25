@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="oCkVOwjkLLSSAM5TE3no2cwpbCYNpYyvqHZomodU01I" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Arcade Zone</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    .arcade-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 3rem;
+    }
+
+    .game-card {
+      background: #111;
+      border-radius: 20px;
+      width: 300px;
+      height: 400px;
+      perspective: 1000px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 20px #00ffff;
+    }
+
+    .game-card:hover {
+      transform: scale(1.05) rotateY(5deg);
+    }
+
+    .game-inner {
+      padding: 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .game-inner h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ff00ff;
+      text-shadow: 0 0 5px #ff00ff;
+    }
+
+    .game-inner p {
+      flex-grow: 1;
+      font-size: 1rem;
+      color: #ccc;
+    }
+
+    .game-inner a {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8rem 1.5rem;
+      background: #00ffff;
+      color: #000;
+      font-weight: bold;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 0 10px #00ffff;
+      transition: background 0.3s ease;
+    }
+
+    .game-inner a:hover {
+      background: #ff00ff;
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 Welcome to Arcade Zone</h1>
+  </header>
+
+  <section class="arcade-container">
+    <!-- Game 1: Tic Tac Toe -->
+    <div class="game-card">
+      <div class="game-inner">
+        <h2>Tic Tac Toe</h2>
+        <p>Challenge your brain in this classic strategy game. X or O — who will win?</p>
+        <a href="puzzle.html">Play Now</a> <!-- Replace with your actual game file -->
+      </div>
+    </div>
+
+    <!-- Game 2: Guess the Number -->
+    <div class="game-card">
+      <div class="game-inner">
+        <h2>Guess the Number</h2>
+        <p>Can you guess the secret number? Test your luck and logic!</p>
+        <a href="number.html">Play Now</a> <!-- Replace with your actual game file -->
+      </div>
+    </div>
+
+    <!-- Game 3: Catch the Circle -->
+    <div class="game-card">
+ <div class="game-inner">
+             <h2>Catch the Circle</h2>
+        <p>Quick reflexes needed! Tap the moving circle before it disappears.</p>
+        <a href="catch.html">Play Now</a> <!-- Replace with your actual game file -->
+      </div>
+    </div>
+   
+    <!-- Game 4: Typing Speed Test -->
+    <div class="game-card">
+ <div class="game-inner">
+             <h2>Typing Speed Test</h2>
+        <p>Type the given sentences as fast as you can.</p>
+        <a href="speed.html">Play Now</a> <!-- Replace with your actual game file -->
+      </div>
+    </div>
+
+ <!-- Game 2: Coin toss -->
+    <div class="game-card">
+      <div class="game-inner">
+        <h2>Toss the coin</h2>
+        <p>Predict the coin before spin!</p>
+        <a href="coin-toss.html">Play Now</a> <!-- Replace with your actual game file -->
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    &copy; 2025 Arcade Zone. All rights reserved.
+  </footer>
+</body>
+</html>

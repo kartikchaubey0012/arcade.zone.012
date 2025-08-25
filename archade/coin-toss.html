@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Coin Toss Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at center, #0a0a0a, #000);
+      color: #00ffe0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 0 0 20px #00ffe0;
+      margin-bottom: 20px;
+    }
+
+    .scene {
+      width: 200px;
+      height: 200px;
+      perspective: 1200px;
+      margin-bottom: 30px;
+    }
+
+    .coin {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 2s ease-in-out;
+    }
+
+    .face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #d4af37, #8b7500);
+      box-shadow: 0 0 30px #ffd700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      font-weight: bold;
+      color: #000;
+      backface-visibility: hidden;
+    }
+
+    .heads {
+      transform: rotateY(0deg);
+    }
+
+    .tails {
+      transform: rotateY(180deg);
+    }
+
+    .controls {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 10px;
+      border: none;
+      background: #00ffe0;
+      color: #000;
+      cursor: pointer;
+      box-shadow: 0 0 10px #00ffe0;
+      transition: transform 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #result {
+      font-size: 1.5em;
+      text-shadow: 0 0 10px #00ffe0;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🪙 3D Coin Toss</h1>
+
+  <div class="scene">
+    <div class="coin" id="coin">
+      <div class="face heads">🅗</div>
+      <div class="face tails">🅣</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="predict('Heads')">Heads</button>
+    <button onclick="predict('Tails')">Tails</button>
+  </div>
+
+  <button onclick="tossCoin()">Toss Coin</button>
+  <div id="result"></div>
+
+  <script>
+    let userPrediction = null;
+
+    function predict(choice) {
+      userPrediction = choice;
+      document.getElementById("result").textContent = `You predicted: ${choice}`;
+    }
+
+    function tossCoin() {
+      if (!userPrediction) {
+        document.getElementById("result").textContent = "Please make a prediction first!";
+        return;
+      }
+
+      const coin = document.getElementById("coin");
+      const outcome = Math.random() < 0.5 ? "Heads" : "Tails";
+      const baseRotation = outcome === "Heads" ? 0 : 180;
+      const spins = Math.floor(Math.random() * 4 + 4); // 4 to 7 full spins
+
+      coin.style.transform = `rotateY(${360 * spins + baseRotation}deg)`;
+
+      setTimeout(() => {
+        if (userPrediction === outcome) {
+          document.getElementById("result").textContent = `🎉 It's ${outcome}! You guessed right!`;
+        } else {
+          document.getElementById("result").textContent = `😢 It's ${outcome}. Better luck next time!`;
+        }
+        userPrediction = null;
+      }, 2000); // Match transition duration
+    }
+  </script>
+
+</body>
+</html>
